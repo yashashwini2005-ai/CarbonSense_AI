@@ -1,0 +1,5 @@
+{
+  "name": "CarbonSense AI - ESG Audit Engine",
+  "description": "An advanced ESG audit engine designed for automating Scope 3 emission tracking from financial data using AI-driven classification and carbon footprint estimation.",
+  "requestFramePermissions": []
+}
