@@ -3,7 +3,11 @@ import cors from "cors";
 
 const app = express();
 
-app.use(cors());
+// Allow only your frontend to access API
+// In Railway, set FRONTEND_URL in Environment Variables
+const FRONTEND_URL = process.env.FRONTEND_URL || "*";
+
+app.use(cors({ origin: FRONTEND_URL }));
 app.use(express.json());
 
 // Test route
@@ -26,6 +30,8 @@ app.post("/api/audit", (req, res) => {
   });
 });
 
-app.listen(3001, () => {
-  console.log("✅ Backend running on port 3001");
+// Use Railway's PORT environment variable
+const PORT = process.env.PORT || 3001;
+app.listen(PORT, () => {
+  console.log(`✅ Backend running on port ${PORT}`);
 });
